@@ -18,10 +18,10 @@ export interface VariantFlags {
     dropDataKey: boolean;
     // D: omit getItemType entirely.
     dropGetItemType: boolean;
-    // I: keep the imperative scrollToItem call only when the list has already rendered real,
-    // non-empty content before this jump (the live-list shape H regressed); delete it when the
-    // list has never rendered real content before this jump (the fresh-list shape H fixed). See
-    // chat.tsx's hasRenderedNonEmptyRef for exactly what this keys on.
+    // I: issue the imperative scrollToItem only when the list has already rendered real,
+    // non-empty content before this jump, and skip it otherwise. H skips it unconditionally,
+    // which fixes the fresh-list case and breaks the live-list one; I is the guarded form.
+    // See chat.tsx's hasRenderedNonEmptyRef for exactly what this keys on.
     guardedDeleteImperativeScroll: boolean;
     // D: maintainVisibleContentPosition={true} instead of {data: true}.
     mvcpBare: boolean;
